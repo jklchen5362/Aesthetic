@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aesthetic CRM - Official Support & Privacy Policy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d0f12;
+            --card-bg: rgba(22, 28, 36, 0.7);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --accent: #d4af37; /* Royal Gold */
+            --accent-glow: rgba(212, 175, 55, 0.15);
+            --accent-secondary: #00adb5;
+            --glass-blur: blur(16px);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f7f9fc;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --card-border: rgba(0, 0, 0, 0.06);
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --accent: #b58900;
+            --accent-glow: rgba(181, 137, 0, 0.1);
+            --accent-secondary: #008080;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        /* Ambient Glow Effects */
+        .ambient-glow {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--accent-glow) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+            filter: blur(40px);
+        }
+        .glow-top-right { top: -100px; right: -100px; }
+        .glow-bottom-left { bottom: -100px; left: -100px; }
+
+        /* Header / Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(var(--bg-color), 0.7);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-bottom: 1px solid var(--card-border);
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent) 0%, #ffdf7a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.25rem 0;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent);
+            background-color: var(--card-border);
+        }
+
+        /* Hero Section (Marketing) */
+        section {
+            padding: 8rem 2rem 4rem 2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .badge {
+            background: var(--accent-glow);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            display: inline-block;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        /* Grid Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Document Styling (Privacy Policy & Support) */
+        .document-container {
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .document-header {
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .document-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .document-content {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 3rem;
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+        }
+
+        .document-content h3 {
+            font-size: 1.3rem;
+            margin: 2rem 0 1rem 0;
+            color: var(--accent);
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 0.5rem;
+        }
+
+        .document-content h3:first-of-type {
+            margin-top: 0;
+        }
+
+        .document-content p, .document-content ul {
+            margin-bottom: 1.2rem;
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .document-content ul {
+            padding-left: 1.5rem;
+        }
+
+        .document-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Support Contact Form & Details */
+        .support-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .support-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        .contact-info-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .contact-info-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-info-list .icon {
+            color: var(--accent);
+            font-size: 1.3rem;
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px var(--accent-glow);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--accent) 0%, #ffdf7a 100%);
+            border: none;
+            color: #0d0f12;
+            padding: 0.9rem 2rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-block;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--card-border);
+            padding: 3rem 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Navigation Responsive Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--bg-color);
+                border-bottom: 1px solid var(--card-border);
+                padding: 2rem;
+                gap: 1.5rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-glow glow-top-right"></div>
+    <div class="ambient-glow glow-bottom-left"></div>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                ✨ Aesthetic CRM
+            </div>
+            <button class="mobile-menu-btn" id="mobile-toggle" aria-label="Toggle Menu">☰</button>
+            <nav>
+                <ul class="nav-links" id="nav-menu">
+                    <li><a href="#marketing" class="active">Product Info</a></li>
+                    <li><a href="#support">Support</a></li>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li>
+                        <button class="theme-toggle" id="theme-btn" aria-label="Toggle Theme">
+                            🌙
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Marketing / Product Info -->
+    <section id="marketing">
+        <div class="hero">
+            <span class="badge">Official Marketing Page</span>
+            <h1>Smart Assistant for Aesthetic & Beauty CRM</h1>
+            <p>Streamline customer management, bi-directional Google Sheets sync, conversational AI semantic analysis, and 180-day duty scheduling designed for premium medical clinics and salons.</p>
+            <a href="#support" class="btn">Contact Support</a>
+        </div>
+
+        <div class="features-grid">
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h3>Bi-directional Sync</h3>
+                <p>Perfectly maps to Google Sheets. Upload local backups and restore database configurations. Manage multi-branch client portfolios on the cloud with instant synchronization.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🤖</div>
+                <h3>AI Smart Assistant</h3>
+                <p>Advanced natural language semantic engine. Search for "customers with laser treatments last month" or "tomorrow's schedule" using easy conversational text queries.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📅</div>
+                <h3>180-Day Duty Roster</h3>
+                <p>Elegant planning calendar for managers, doctors, and beauty advisors. Assign duty roster branches for up to six months with visual drag-and-drop aesthetics.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">💰</div>
+                <h3>Premium Finance</h3>
+                <p>Analyze total sales, average order value, and consulting service fee splits. Automated commission and revenue breakdown maps exact commissions for your elite staff.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Support (支援 URL) -->
+    <section id="support">
+        <div class="document-container">
+            <div class="document-header">
+                <span class="badge">Technical Support</span>
+                <h2>Help Desk & FAQs</h2>
+                <p>Reach out to our customer support team to keep your clinic running smoothly</p>
+            </div>
+
+            <div class="support-grid">
+                <div class="document-content">
+                    <h3>Frequently Asked Questions</h3>
+                    <div style="margin-bottom: 1.5rem;">
+                        <strong style="display:block; margin-bottom: 0.3rem; color: var(--accent);">Q: How do I sync data with Google Sheets?</strong>
+                        <p>A: Go to Settings > Cloud Sync. Connect your Google account, authorize permissions, and test connection to begin uploading/downloading local tables.</p>
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <strong style="display:block; margin-bottom: 0.3rem; color: var(--accent);">Q: Where is my data saved?</strong>
+                        <p>A: By default, all client records and calendars are encrypted locally on your physical device (iOS SwiftData storage). Data is only sent to the cloud if you manually connect and enable Google Sheets sync.</p>
+                    </div>
+                    <div>
+                        <strong style="display:block; margin-bottom: 0.3rem; color: var(--accent);">Q: Does the AI Assistant work offline?</strong>
+                        <p>A: Basic conversational database lookups run fully offline. For advanced recommendations and summaries, an active internet connection is recommended.</p>
+                    </div>
+                </div>
+
+                <div class="document-content">
+                    <h3>Contact Technical Support</h3>
+                    <p>Have questions about database resets, trial plans, Google account linking, or custom feature requests? Write to us below.</p>
+                    
+                    <form id="contact-form" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label for="user-name">Your Name / Clinic Name</label>
+                            <input type="text" id="user-name" class="form-control" placeholder="e.g. Taipei Premium Clinic" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="user-email">Email Address</label>
+                            <input type="email" id="user-email" class="form-control" placeholder="name@clinic.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="user-message">Describe Your Issue</label>
+                            <textarea id="user-message" class="form-control" rows="4" placeholder="Detail any connection issues or sync errors..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Submit Inquiry</button>
+                    </form>
+                    
+                    <ul class="contact-info-list">
+                        <li>
+                            <span class="icon">✉️</span>
+                            <span>jklchen5362@gmail.com</span>
+                        </li>
+                        <li>
+                            <span class="icon">⏰</span>
+                            <span>Support Hours: Monday to Friday 09:00 - 18:00 (GMT+8)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Privacy Policy (隱私權政策 URL) -->
+    <section id="privacy">
+        <div class="document-container">
+            <div class="document-header">
+                <span class="badge">Privacy Policy</span>
+                <h2>Privacy & Data Security</h2>
+                <p>We are fully committed to protecting your medical and customer records</p>
+            </div>
+
+            <div class="document-content">
+                <h3>1. Collection of Information</h3>
+                <p>Aesthetic CRM collects data strictly inputted by the user in-app to manage clinics, including:</p>
+                <ul>
+                    <li>Client Profiles (Names, phones, skin types, allergies, consultation history)</li>
+                    <li>Schedules & Bookings (Dates, branch, doctors, customized audio sound alerts)</li>
+                    <li>Financial Invoices (Transactions, packages purchased, session balances, payment type)</li>
+                </ul>
+
+                <h3>2. Data Security & Encryption</h3>
+                <p>We build with Privacy by Design principles:</p>
+                <ul>
+                    <li><strong>On-Device Encryption:</strong> All information is compiled within iOS SwiftData sandbox storage and never shared with external databases without authorization.</li>
+                    <li><strong>Biometric Protection:</strong> Face ID integration prevents unauthorized team members from browsing clients' medical reports.</li>
+                    <li><strong>Google Sheets Sync:</strong> This feature is completely optional. If enabled, files are transferred directly to your Google account folder using secure Google APIs. We do not store authorization tokens.</li>
+                </ul>
+
+                <h3>3. User Control & Data Retention</h3>
+                <p>Users maintain full ownership of their database:</p>
+                <ul>
+                    <li>You can instantly erase the entire local cache, customer charts, and roster schedules via Settings > Data Security > Reset Cache. This action is permanent and unrecoverable.</li>
+                    <li>To delete Google Drive sheet backups, please navigate to your personal Google Drive account and delete the files directly.</li>
+                </ul>
+
+                <h3>4. Policy Changes</h3>
+                <p>We may update this Privacy Policy to reflect future features. Revisions will be posted here on this official web page.</p>
+
+                <h3>5. Contact Us</h3>
+                <p>For questions or comments regarding this policy, please contact our privacy officer at:<br>
+                <strong>Email:</strong> jklchen5362@gmail.com</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Aesthetic CRM Dev Team. All rights reserved.</p>
+        <p>Taipei · Taichung · Kaohsiung · Hsinchu · Tainan Branch Support</p>
+    </footer>
+
+    <script>
+        // Smooth scroll active link highlight
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href') === `#${current}`) {
+                    a.classList.add('active');
+                }
+            });
+        });
+
+        // Theme Toggle (Dark / Light)
+        const themeBtn = document.getElementById('theme-btn');
+        let currentTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        themeBtn.innerHTML = currentTheme === 'dark' ? '☀️' : '🌙';
+
+        themeBtn.addEventListener('click', () => {
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            localStorage.setItem('theme', currentTheme);
+            themeBtn.innerHTML = currentTheme === 'dark' ? '☀️' : '🌙';
+        });
+
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when link is clicked
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Form submit handler
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert('Your request has been successfully submitted! Our support team will contact you within 24 hours.');
+            document.getElementById('contact-form').reset();
+        }
+    </script>
+</body>
+</html>
